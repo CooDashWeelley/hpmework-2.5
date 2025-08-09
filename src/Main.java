@@ -1,3 +1,4 @@
+import java.time.temporal.UnsupportedTemporalTypeException;
 import java.util.*;
 
 public class Main {
@@ -18,8 +19,9 @@ public class Main {
                 "\n" +
                 "«Ночь была черной, такой черной, что казалось, не было надежды на утро».");
         // task 4
-        List<String> strings = new ArrayList<>(List.of("один", "два","два", "три", "три", "три"));
+        List<String> strings = new ArrayList<>(List.of("один", "два", "два", "три", "три", "три", "четыре", "два", "восемь"));
         uniqueDouble(strings);
+
     }
 
     public static void numsFromListByTwo(List<Integer> nums) {
@@ -49,14 +51,13 @@ public class Main {
     }
 
     public static void uniqueDouble(List<String> words) {
-        Set<String> uniqueWords = new HashSet<>((words));
         Map<String, Integer> uniqueWordsMap = new HashMap<>();
-        for (int i = 0; i < words.size(); i++) {
-            uniqueWordsMap.putIfAbsent(words.get(i), 1);
-
-//            if (uniqueWordsMap.containsKey(words.get(i))) {                   решить!
-//                uniqueWordsMap.computeIfPresent(words.get(i), ++);
-//            }
+        for (String word : words) {
+            if (uniqueWordsMap.containsKey(word)) {
+                uniqueWordsMap.put(word, (uniqueWordsMap.get(word) + 1));
+                continue;
+            }
+            uniqueWordsMap.put(word, 1);
         }
         System.out.println(uniqueWordsMap);
     }
